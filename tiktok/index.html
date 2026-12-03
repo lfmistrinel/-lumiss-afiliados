@@ -1135,7 +1135,11 @@ if(status === 'pre'){
   $('footerRef').textContent = (CONFIG.roundLabel || '') + ' · em apuração';
   $('premioNote').textContent = 'Premiação da rodada de ' + fullRange + '. Consulte o regulamento completo no final desta página.';
   $('regRoundStatus').innerHTML = 'A rodada de <strong>' + fullRange + '</strong> foi finalizada e o resultado está em apuração.';
-  $('rankingNote').textContent = 'Rodada finalizada em ' + formatDateLong(CONFIG.endDate) + '. O resultado final está sendo conferido e será publicado aqui em breve.';
+  // o resultado final da Campanha 03, com o texto aprovado pelo Luis em 03/12/2026 ("Pode publicar assim.") — o #111
+  $('rankingNote').innerHTML =
+    '<strong>Resultado final da Campanha 03 (10 a 30 de novembro)</strong><br>Parabéns às cinco primeiras! 🎉<br><br>' +
+    '<strong>Por que o resultado saiu só hoje?</strong> O TikTok libera os números de vídeos e lives com cerca de 3 dias de atraso. ' +
+    'Para contar todo conteúdo postado até o último minuto do dia 30/11, esperamos esses dados chegarem completos, o que aconteceu hoje, 03/12.';
 }
 
 $('rankingDates').textContent = formatDateLong(CONFIG.endDate);
