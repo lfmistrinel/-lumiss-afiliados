@@ -692,8 +692,56 @@
     .sc-photo{aspect-ratio:1/1;}
   }
 
+  /* ---------- o resultado final: o pódio das ganhadoras (a campanha encerrada) ---------- */
+  .final{padding:26px 16px 8px;}
+  .final-podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;}
+  .fp-col{flex:1;max-width:170px;text-align:center;display:flex;flex-direction:column;align-items:center;}
+  .fp-medal{font-size:30px;line-height:1;margin-bottom:6px;opacity:0;transform:translateY(10px) scale(.6);transition:opacity .4s ease, transform .5s cubic-bezier(.2,1.4,.4,1);}
+  .fp-name{font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:8px;overflow-wrap:anywhere;opacity:0;transition:opacity .4s ease .1s;}
+  .fp-base{
+    width:100%;border:1px solid var(--line-strong);border-bottom:none;border-radius:12px 12px 0 0;
+    background:linear-gradient(180deg, rgba(var(--prize-rgb),.12), rgba(var(--prize-rgb),.02)), var(--surface);
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding-top:14px;
+    transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.2,.9,.3,1);
+  }
+  .fp-col.p1 .fp-base{height:150px;box-shadow:0 0 34px rgba(var(--prize-rgb),.18);}
+  .fp-col.p2 .fp-base{height:112px;}
+  .fp-col.p3 .fp-base{height:86px;}
+  .fp-pos{font-size:24px;font-weight:100;line-height:1;color:var(--ink);}
+  .fp-col.p1 .fp-pos{font-size:32px;}
+  .fp-prize{font-size:15px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .fp-col.p1 .fp-prize{font-size:19px;color:var(--prize);}
+  .fp-col.p1 .fp-crown{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);}
+  .fp-col.up .fp-base{transform:scaleY(1);}
+  .fp-col.up .fp-medal{opacity:1;transform:none;}
+  .fp-col.up .fp-name{opacity:1;}
+  .fp-col.p1.up .fp-medal{animation:champPulse 2.4s ease-in-out 1s infinite;}
+  .final-rest{border-top:1px solid var(--line);margin-top:0;}
+  .fr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 6px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(10px);transition:opacity .45s ease, transform .45s ease;}
+  .fr-row:last-child{border-bottom:none;}
+  .fr-row.up{opacity:1;transform:none;}
+  .fr-who{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--ink);overflow-wrap:anywhere;}
+  .fr-pos{font-weight:100;font-size:20px;color:var(--ink-dim);min-width:34px;}
+  .fr-prize{font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;}
+  @media (max-width:640px){
+    .final{padding:20px 8px 6px;}
+    .final-podium{gap:6px;}
+    .fp-medal{font-size:24px;}
+    .fp-name{font-size:11px;}
+    .fp-col.p1 .fp-base{height:122px;}
+    .fp-col.p2 .fp-base{height:92px;}
+    .fp-col.p3 .fp-base{height:70px;}
+    .fp-pos{font-size:19px;}
+    .fp-col.p1 .fp-pos{font-size:25px;}
+    .fp-prize{font-size:12.5px;}
+    .fp-col.p1 .fp-prize{font-size:15px;}
+    .fp-col.p1 .fp-crown{font-size:9.5px;}
+  }
+
   /* ---------- movimento reduzido ---------- */
   @media (prefers-reduced-motion: reduce){
+    .fp-base,.fp-medal,.fp-name,.fr-row{transform:none !important;opacity:1 !important;}
+    .fp-col.p1.up .fp-medal{animation:none;}
     *{transition:none !important;}
     .marquee-track{animation:none;}
     .ranking-row{opacity:1;transform:none;}
@@ -1066,7 +1114,11 @@ const CONFIG = {
   whatsappGroupUrl: "https://chat.whatsapp.com/EdcLE7jj055Etg9ZhAFP94?s=cl&p=i&mlu=4",
 
   // vire para true quando a rodada terminar
-  campaignEnded: false,
+  campaignEnded: true,
+  // O RESULTADO FINAL, FIXO NA PÁGINA (a Campanha 03, publicado em 03/12/2026 com o ok do Luis): a campanha fechou, e o resultado oficial
+  // não pode mudar se a apuração do LUMISS OS for relida depois — nem sumir se ele estiver fora do ar. Os @ na ordem da porta do OS de
+  // 03/12/2026; o prêmio de cada posição sai da tabela `prizes`, abaixo.
+  finalWinners: ["@akello.nunes", "@juliana.alessio", "@lauraa.paganini", "@helenlourenco_", "@rayanemoraesm"],
   nextCampaignLabel: "CAMPANHA 04",
   nextRoundLabel: "Rodada 04",
   nextStartDate: "",             // data de início da próxima campanha ("" = em breve)
@@ -1140,6 +1192,9 @@ if(status === 'pre'){
     '<strong>Resultado final da Campanha 03 (10 a 30 de novembro)</strong><br>Parabéns às cinco primeiras! 🎉<br><br>' +
     '<strong>Por que o resultado saiu só hoje?</strong> O TikTok libera os números de vídeos e lives com cerca de 3 dias de atraso. ' +
     'Para contar todo conteúdo postado até o último minuto do dia 30/11, esperamos esses dados chegarem completos, o que aconteceu hoje, 03/12.';
+}else if(status === 'encerrada'){
+  // o topo da campanha que acabou (o Luis, 03/12/2026: "Campanha encerrada")
+  $('heroDates').textContent = 'Campanha encerrada · ' + fullRange;
 }
 
 $('rankingDates').textContent = formatDateLong(CONFIG.endDate);
@@ -1187,9 +1242,11 @@ if(encerrada){
 
   // ranking vira resultado final
   $('rankingTitle').textContent = 'Resultado final · ' + estaNome;
+  // o texto aprovado pelo Luis em 03/12/2026 ("Pode publicar assim."), palavra por palavra — o #111
   $('rankingNote').innerHTML =
-    'Ranking final da ' + estaNome + ', encerrada em ' + formatDateLong(CONFIG.endDate) +
-    ', apurado com base nos vídeos e lives publicados no TikTok (a venda só desempata). As ganhadoras serão contatadas pela equipe Lumiss para o envio da chave Pix.';
+    '<strong>Resultado final da Campanha 03 (10 a 30 de novembro)</strong><br>Parabéns às cinco primeiras! 🎉<br><br>' +
+    '<strong>Por que o resultado saiu só hoje?</strong> O TikTok libera os números de vídeos e lives com cerca de 3 dias de atraso. ' +
+    'Para contar todo conteúdo postado até o último minuto do dia 30/11, esperamos esses dados chegarem completos, o que aconteceu hoje, 03/12.';
   $('regRoundStatus').innerHTML =
     'A <strong>' + estaNome + '</strong> foi realizada de ' + fullRange + ' e está oficialmente encerrada, ' +
     'com resultado final publicado nesta página. A <strong>' + proxNome + '</strong> ' + quando + '.';
@@ -1503,8 +1560,88 @@ function diasAteInicio(){
   return Math.ceil((inicio - hoje) / 86400000);
 }
 
+/* O RESULTADO FINAL (a campanha encerrada): o pódio das 3 primeiras e a 4ª e a 5ª, com o prêmio de cada uma, montado UMA vez da lista fixa
+   `CONFIG.finalWinners` (nunca da porta do OS: o resultado oficial não muda depois de publicado). A animação — o pódio subindo, o prêmio
+   contando até o valor e o confete na campeã — roda quando a seção entra na tela; com o movimento reduzido, tudo já aparece pronto. */
+let resultadoFinalMontado = false;
+function montarResultadoFinal(list){
+  if(resultadoFinalMontado) return;
+  resultadoFinalMontado = true;
+  const limpo = (s) => String(s || '').replace(/[^@A-Za-z0-9._-]/g, '');
+  const premio = (pos) => (CONFIG.prizes[pos-1] || {}).amount || (CONFIG.extraPrizes || {})[pos] || '';
+  const reais = (txt) => Number(String(txt).replace(/[^0-9]/g, '')) || 0;
+  const medals = { 1:'🏆', 2:'🥈', 3:'🥉' };
+  const v = CONFIG.finalWinners.slice(0, 5);
+  const coluna = (pos) => v[pos-1] ? `
+    <div class="fp-col p${pos}">
+      <div class="fp-medal">${medals[pos]}</div>
+      <div class="fp-name">${limpo(v[pos-1])}</div>
+      <div class="fp-base">
+        <span class="fp-pos">${pos}º</span>
+        <span class="fp-prize" data-valor="${reais(premio(pos))}">${premio(pos)}</span>
+        ${pos === 1 ? '<span class="fp-crown">👑 Campeã</span>' : ''}
+      </div>
+    </div>` : '';
+  const linha = (pos) => v[pos-1] ? `
+    <div class="fr-row">
+      <div class="fr-who"><span class="fr-pos">#${pos}</span><span>${limpo(v[pos-1])}</span></div>
+      <span class="fr-prize" data-valor="${reais(premio(pos))}">${premio(pos)}</span>
+    </div>` : '';
+  list.innerHTML = `<div class="final">
+      <div class="final-podium">${coluna(2)}${coluna(1)}${coluna(3)}</div>
+      <div class="final-rest">${linha(4)}${linha(5)}</div>
+    </div>`;
+
+  const contar = (el, atraso) => {
+    const alvo = Number(el.dataset.valor) || 0;
+    if(!alvo || reduceMotion) return;
+    const fmt = (n) => 'R$ ' + n.toLocaleString('pt-BR');
+    el.textContent = fmt(0);
+    setTimeout(() => {
+      const inicio = performance.now(), dur = 1100;
+      const passo = (agora) => {
+        const t = Math.min(1, (agora - inicio) / dur);
+        el.textContent = fmt(Math.round(alvo * (1 - Math.pow(1 - t, 3))));
+        if(t < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    }, atraso);
+  };
+  const revelar = () => {
+    // de trás para frente: a 5ª, a 4ª, a 3ª, a 2ª e, por último, a campeã
+    const ordem = [...list.querySelectorAll('.fr-row')].reverse()
+      .concat(['.p3', '.p2', '.p1'].map((s) => list.querySelector('.fp-col' + s)).filter(Boolean));
+    const passo = window.innerWidth < 640 ? 320 : 420;
+    ordem.forEach((el, i) => {
+      setTimeout(() => {
+        el.classList.add('up');
+        const valor = el.querySelector('[data-valor]');
+        if(valor) contar(valor, el.classList.contains('fp-col') ? 350 : 0);
+        if(el.classList.contains('p1')) setTimeout(soltarConfete, 500);
+      }, reduceMotion ? 0 : i * passo);
+    });
+  };
+  if(reduceMotion){ list.querySelectorAll('.fp-col,.fr-row').forEach((el) => el.classList.add('up')); return; }
+  const secao = document.getElementById('ranking');
+  let foi = false;
+  const ir = () => { if(!foi){ foi = true; revelar(); } };
+  const reserva = setTimeout(ir, 4000); // a rede de segurança: o resultado nunca fica escondido
+  if(!('IntersectionObserver' in window)){ clearTimeout(reserva); ir(); return; }
+  const obs = new IntersectionObserver((ents, o) => {
+    if(ents.some((e) => e.isIntersecting)){ clearTimeout(reserva); ir(); o.disconnect(); }
+  }, { threshold: .25 });
+  obs.observe(secao);
+}
+
 async function refreshRanking(){
   const list = document.getElementById('rankingList');
+
+  // a campanha encerrada: o resultado final fixo, com a animação (nada de buscar o ranking de novo)
+  if(CONFIG.campaignEnded === true && Array.isArray(CONFIG.finalWinners) && CONFIG.finalWinners.length){
+    $('rankingTitle').textContent = 'Resultado final · ' + nomeCampanha;
+    montarResultadoFinal(list);
+    return;
+  }
 
   // antes do início da rodada, o ranking dá lugar à contagem regressiva
   if(!campanhaComecou() && CONFIG.campaignEnded !== true){
